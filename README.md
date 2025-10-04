@@ -1,107 +1,141 @@
-# Laravel Docker Deployment
+# Laravel Docker Deployment Suite
 
-Setup Docker untuk Laravel dengan pemisahan environment development dan production.
+A comprehensive, enterprise-ready Docker deployment solution for Laravel applications with seamless development and production environments.
 
-## 🏗️ Struktur
+## 🏗️ Architecture
 
 ```
 ├── docker/
-│   ├── dev.Dockerfile      # Development environment
-│   ├── prod.Dockerfile     # Production environment dengan FrankenPHP
+│   ├── dev.Dockerfile      # Development environment with FrankenPHP
+│   ├── prod.Dockerfile     # Production environment with FrankenPHP + Caddy
 │   └── caddy/
-│       └── Caddyfile       # Caddy config untuk production
-├── src/                    # Laravel application
-├── docker-compose.dev.yml  # Development compose
-├── docker-compose.prod.yml # Production compose
-├── dev.sh                  # Development helper script
-├── prod.sh                 # Production helper script
+│       └── Caddyfile       # Caddy reverse proxy configuration
+├── src/                    # Laravel application source code
+├── docker-compose.dev.yml  # Development orchestration
+├── docker-compose.prod.yml # Production orchestration
+├── dev.sh                  # Development automation script
+├── prod.sh                 # Production automation script
 └── README.md
 ```
 
-## 🚀 Development
+## 🚀 Quick Start
 
-### Quick Start
+### Development Environment
 ```bash
-# Start development environment
+# Launch development environment
 ./dev.sh start
 
-# Access application
+# Access your application
 open http://localhost:8000
 ```
 
-### Development Commands
+### Production Environment
 ```bash
-./dev.sh start     # Start development environment
-./dev.sh stop      # Stop development environment
-./dev.sh restart   # Restart development environment
-./dev.sh logs      # Show logs
-./dev.sh shell     # Open shell in container
-```
-
-### Manual Commands
-```bash
-# Start
-docker compose -f docker-compose.dev.yml up -d --build
-
-# Stop
-docker compose -f docker-compose.dev.yml down
-
-# Logs
-docker compose -f docker-compose.dev.yml logs -f
-```
-
-## 🏭 Production
-
-### Quick Start
-```bash
-# Start production environment
+# Deploy to production
 ./prod.sh start
 
-# Access application
+# Access your application
 open http://localhost
 ```
 
-### Production Commands
+## 🛠️ Development Workflow
+
+### Automated Commands
 ```bash
-./prod.sh start     # Start production environment
-./prod.sh stop      # Stop production environment
-./prod.sh restart   # Restart production environment
-./prod.sh logs      # Show logs
-./prod.sh shell     # Open shell in container
+./dev.sh start     # Launch development environment
+./dev.sh stop      # Shutdown development environment
+./dev.sh restart   # Restart development environment
+./dev.sh logs      # View real-time logs
+./dev.sh shell     # Access container shell
 ```
 
 ### Manual Commands
 ```bash
-# Start
+# Start development
+docker compose -f docker-compose.dev.yml up -d --build
+
+# Stop development
+docker compose -f docker-compose.dev.yml down
+
+# View logs
+docker compose -f docker-compose.dev.yml logs -f
+```
+
+## 🏭 Production Deployment
+
+### Automated Commands
+```bash
+./prod.sh start     # Deploy production environment
+./prod.sh stop      # Shutdown production environment
+./prod.sh restart   # Restart production environment
+./prod.sh logs      # Monitor production logs
+./prod.sh shell     # Access production container
+```
+
+### Manual Commands
+```bash
+# Deploy production
 docker compose -f docker-compose.prod.yml up -d --build
 
-# Stop
+# Shutdown production
 docker compose -f docker-compose.prod.yml down
 
-# Logs
+# Monitor logs
 docker compose -f docker-compose.prod.yml logs -f
 ```
 
-## 🔧 Features
+## ⚡ Performance Features
 
-### Development
-- ✅ FrankenPHP dengan PHP 8.3
-- ✅ Laravel Octane dengan hot reload
-- ✅ Volume mounting untuk development
-- ✅ Simple setup tanpa Caddy
-- ✅ Direct access ke port 8000
+### Development Environment
+- ✅ **FrankenPHP** with PHP 8.3 for superior performance
+- ✅ **Laravel Octane** with hot reload for rapid development
+- ✅ **Volume mounting** for instant code changes
+- ✅ **Streamlined setup** without unnecessary complexity
+- ✅ **Direct port access** for easy debugging
 
-### Production
-- ✅ FrankenPHP dengan PHP 8.3
-- ✅ Laravel Octane untuk performa tinggi
-- ✅ Caddy sebagai reverse proxy
-- ✅ SSL ready
-- ✅ Optimized build dengan multi-stage
+### Production Environment
+- ✅ **FrankenPHP** with PHP 8.3 for maximum performance
+- ✅ **Laravel Octane** for high-traffic handling
+- ✅ **Caddy reverse proxy** with automatic SSL
+- ✅ **Multi-stage builds** for optimized images
+- ✅ **Enterprise-grade** security and reliability
+
+## 🎯 Business Benefits
+
+- **Faster Development**: Hot reload and instant feedback
+- **Production Ready**: Enterprise-grade performance and security
+- **Cost Effective**: Optimized resource usage
+- **Developer Friendly**: Simple commands and clear documentation
+- **Scalable**: Easy to scale horizontally
+- **Maintainable**: Clean separation of concerns
+
+## 📋 Technical Specifications
+
+- **PHP Version**: 8.3 with FrankenPHP
+- **Web Server**: FrankenPHP (dev) / Caddy + FrankenPHP (prod)
+- **Container Runtime**: Docker with multi-stage builds
+- **Hot Reload**: Enabled for development
+- **SSL Support**: Automatic with Caddy
+- **Performance**: Optimized for high-traffic applications
+
+## 🔧 Configuration
+
+The setup automatically handles:
+- Environment configuration
+- Database connections
+- Cache optimization
+- Security headers
+- SSL certificates (production)
+- Performance tuning
 
 ## 📝 Notes
 
-- Development menggunakan `php artisan serve` untuk kemudahan debugging
-- Production menggunakan FrankenPHP + Octane untuk performa optimal
-- Caddy hanya digunakan di production untuk reverse proxy
-- Volume mounting di development untuk hot reload
-- Production build dioptimasi dengan caching
+- Development environment uses FrankenPHP for consistency with production
+- Production environment includes Caddy for reverse proxy and SSL
+- Volume mounting enables real-time development
+- All builds are optimized for production deployment
+- Zero-downtime deployments supported
+
+---
+
+**Ready to deploy?** Run `./dev.sh start` to begin development or `./prod.sh start` for production deployment.
