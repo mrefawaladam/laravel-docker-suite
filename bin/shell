@@ -1,0 +1,23 @@
+#!/bin/bash
+# Open shell in container
+# Usage: ./shell [dev|prod]
+
+case "$1" in
+    dev)
+        echo "🐚 Opening shell in development container..."
+        ./dev shell
+        ;;
+    prod)
+        echo "🐚 Opening shell in production container..."
+        ./prod shell
+        ;;
+    *)
+        echo "🐚 Available shell commands:"
+        echo "  ./shell dev   - Open development container shell"
+        echo "  ./shell prod  - Open production container shell"
+        echo ""
+        echo "Or use:"
+        echo "  ./dev shell   - Open development container shell"
+        echo "  ./prod shell  - Open production container shell"
+        ;;
+esac

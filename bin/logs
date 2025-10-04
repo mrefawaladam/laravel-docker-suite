@@ -1,0 +1,23 @@
+#!/bin/bash
+# Show logs for all environments
+# Usage: ./logs [dev|prod]
+
+case "$1" in
+    dev)
+        echo "📋 Showing development logs..."
+        ./dev logs
+        ;;
+    prod)
+        echo "📋 Showing production logs..."
+        ./prod logs
+        ;;
+    *)
+        echo "📋 Available log commands:"
+        echo "  ./logs dev   - Show development logs"
+        echo "  ./logs prod  - Show production logs"
+        echo ""
+        echo "Or use:"
+        echo "  ./dev logs   - Show development logs"
+        echo "  ./prod logs  - Show production logs"
+        ;;
+esac

@@ -1,0 +1,35 @@
+#!/bin/bash
+# Check status of all environments
+# Usage: ./status
+
+echo "📊 Environment Status"
+echo "===================="
+
+# Check development
+echo ""
+echo "🔧 Development Environment:"
+if docker compose -f docker-compose.dev.yml ps --format table 2>/dev/null | grep -q "laravel_dev"; then
+    docker compose -f docker-compose.dev.yml ps --format table 2>/dev/null | grep -E "(NAME|laravel_dev)"
+    echo "✅ Development is running"
+    echo "🌐 Access: http://localhost:8000"
+else
+    echo "❌ Development is not running"
+fi
+
+# Check production
+echo ""
+echo "🏭 Production Environment:"
+if docker compose -f docker-compose.prod.yml ps --format table 2>/dev/null | grep -q "laravel_prod\|caddy_prod"; then
+    docker compose -f docker-compose.prod.yml ps --format table 2>/dev/null | grep -E "(NAME|laravel_prod|caddy_prod)"
+    echo "✅ Production is running"
+    echo "🌐 Access: http://localhost"
+else
+    echo "❌ Production is not running"
+fi
+
+echo ""
+echo "💡 Quick commands:"
+echo "  ./start     - Start development"
+echo "  ./stop      - Stop all environments"
+echo "  ./dev logs  - View development logs"
+echo "  ./prod logs - View production logs"

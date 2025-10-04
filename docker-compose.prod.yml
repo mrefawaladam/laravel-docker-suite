@@ -1,0 +1,41 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/prod.Dockerfile
+    container_name: laravel_prod
+    expose:
+      - "8000"
+    volumes:
+      - ./src:/app
+      - /app/vendor
+    environment:
+      - APP_ENV=production
+      - APP_DEBUG=false
+    networks:
+      - laravel_prod
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:latest
+    container_name: caddy_prod
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+    networks:
+      - laravel_prod
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+networks:
+  laravel_prod:
+    driver: bridge

@@ -1,0 +1,23 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/dev.Dockerfile
+    container_name: laravel_dev
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src:/app
+      - /app/vendor
+      - /app/node_modules
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - OCTANE_SERVER=frankenphp
+    networks:
+      - laravel_dev
+    restart: unless-stopped
+
+networks:
+  laravel_dev:
+    driver: bridge

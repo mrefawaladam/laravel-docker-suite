@@ -1,0 +1,29 @@
+#!/bin/bash
+# Restart environments
+# Usage: ./restart [dev|prod|all]
+
+case "$1" in
+    dev)
+        echo "🔄 Restarting development environment..."
+        ./dev restart
+        ;;
+    prod)
+        echo "🔄 Restarting production environment..."
+        ./prod restart
+        ;;
+    all)
+        echo "🔄 Restarting all environments..."
+        ./dev restart
+        ./prod restart
+        ;;
+    *)
+        echo "🔄 Available restart commands:"
+        echo "  ./restart dev   - Restart development environment"
+        echo "  ./restart prod  - Restart production environment"
+        echo "  ./restart all   - Restart all environments"
+        echo ""
+        echo "Or use:"
+        echo "  ./dev restart   - Restart development"
+        echo "  ./prod restart  - Restart production"
+        ;;
+esac

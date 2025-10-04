@@ -1,0 +1,5 @@
+#!/bin/bash
+# Development wrapper script
+# Usage: ./dev [start|stop|restart|logs|shell]
+
+./scripts/dev.sh "$@"

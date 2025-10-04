@@ -1,0 +1,47 @@
+#!/bin/bash
+# Setup script for Laravel Docker deployment
+# Usage: ./setup
+
+echo "🚀 Setting up Laravel Docker deployment..."
+
+# Make scripts executable
+chmod +x scripts/*.sh
+chmod +x dev prod setup
+
+echo "✅ Scripts made executable"
+
+# Check if Docker is running
+if ! docker info >/dev/null 2>&1; then
+    echo "❌ Docker is not running. Please start Docker first."
+    exit 1
+fi
+
+echo "✅ Docker is running"
+
+# Check if Laravel source exists
+if [ ! -d "src" ]; then
+    echo "❌ Laravel source directory 'src' not found."
+    echo "Please ensure your Laravel application is in the 'src' directory."
+    exit 1
+fi
+
+echo "✅ Laravel source found"
+
+# Check if .env.example exists
+if [ ! -f "src/.env.example" ]; then
+    echo "⚠️  Warning: .env.example not found in src directory"
+fi
+
+echo ""
+echo "🎉 Setup completed!"
+echo ""
+echo "📋 Available commands:"
+echo "  make help        - Show all available commands"
+echo "  ./dev start      - Start development environment"
+echo "  ./prod start     - Start production environment"
+echo "  make dev-start   - Start development (alternative)"
+echo "  make prod-start  - Start production (alternative)"
+echo ""
+echo "🌐 Access URLs:"
+echo "  Development: http://localhost:8000"
+echo "  Production:  http://localhost"

@@ -1,0 +1,15 @@
+#!/bin/bash
+# Stop all environments
+# Usage: ./stop
+
+echo "🛑 Stopping all environments..."
+
+# Stop development
+echo "Stopping development environment..."
+./dev stop 2>/dev/null || true
+
+# Stop production
+echo "Stopping production environment..."
+./prod stop 2>/dev/null || true
+
+echo "✅ All environments stopped"

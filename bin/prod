@@ -1,0 +1,5 @@
+#!/bin/bash
+# Production wrapper script
+# Usage: ./prod [start|stop|restart|logs|shell]
+
+./scripts/prod.sh "$@"
